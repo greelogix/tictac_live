@@ -6,6 +6,8 @@ import 'package:tictacinfini/app/core/bindings/initial_binding.dart';
 import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/routes/app_pages.dart';
 
+import 'package:sizer/sizer.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
@@ -41,12 +43,17 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeController = Get.find<ThemeController>();
 
-    return Obx(() => GetMaterialApp(
-      title: 'Tic-Tac-Infinity',
-      debugShowCheckedModeBanner: false,
-      initialRoute: AppPages.INITIAL,
-      getPages: AppPages.routes,
-      theme: themeController.currentThemeData,
-    ));
+    return Sizer(
+      builder: (context, orientation, deviceType) {
+        return Obx(() => GetMaterialApp(
+          title: 'Tic-Tac-Infinity',
+          debugShowCheckedModeBanner: false,
+          initialRoute: AppPages.INITIAL,
+          getPages: AppPages.routes,
+          theme: themeController.currentThemeData,
+        ));
+      },
+    );
   }
 }
+

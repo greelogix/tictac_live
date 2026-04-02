@@ -7,6 +7,8 @@ import 'package:tictacinfini/app/core/widgets/neon_flicker.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
 import 'package:tictacinfini/app/modules/home/views/widgets/daily_reward_popup.dart';
 import 'package:tictacinfini/app/routes/app_routes.dart';
+import 'package:sizer/sizer.dart';
+
 
 import '../../../data/models/game_state.dart';
 
@@ -88,11 +90,11 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                       _buildHero(themeController),
                       const Spacer(),
                       _buildThemeGallery(themeController, userStats),
-                      const SizedBox(height: 24 ),
+                      Spacer(),
                       _buildHighLevelHubs(context, themeController),
-                      const SizedBox(height: 16),
+                      Spacer(),
                       _buildMainActions(context, userStats, themeController),
-                      const SizedBox(height: 40),
+                      Spacer(),
                     ],
                   ),
                 ),
@@ -109,7 +111,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
           backgroundColor: currentTheme.accentColor,
           foregroundColor: Colors.black,
           shape: const CircleBorder(),
-          child: const Icon(Icons.question_mark_rounded, size: 20,color: Colors.white,),
+          child: Icon(Icons.question_mark_rounded, size: 16.sp,color: Colors.white,),
         ),
       );
     });
@@ -118,32 +120,32 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
   Widget _buildHeader(BuildContext context, UserStatsController userStats, ThemeController themeController) {
     final canClaim = userStats.canClaimReward();
     return Padding(
-      padding: const EdgeInsets.all(20.0),
+      padding: EdgeInsets.all(5.w),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Level badge with Progress Bar
           Row(
             children: [
-              Icon(Icons.star, color: themeController.currentTileTheme.accentColor, size: 30),
-              const SizedBox(width: 10),
+              Icon(Icons.star, color: themeController.currentTileTheme.accentColor, size: 8.w),
+              SizedBox(width: 2.w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Level ${userStats.currentLevel}',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                       fontFamily: themeController.currentTileTheme.fontFamily,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 0.5.h),
                   // Progress Bar
                   Container(
-                    width: 80,
-                    height: 6,
+                    width: 20.w,
+                    height: 0.8.h,
                     decoration: BoxDecoration(
                       color: themeController.currentTileTheme.accentColor.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(10),
@@ -178,6 +180,37 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
               ),
             ],
           ),
+
+          //           child: Stack(
+          //             children: [
+          //               LayoutBuilder(
+          //                 builder: (context, constraints) {
+          //                   return AnimatedContainer(
+          //                     duration: const Duration(milliseconds: 500),
+          //                     curve: Curves.easeOutCubic,
+          //                     width: constraints.maxWidth * userStats.levelProgress,
+          //                     height: constraints.maxHeight,
+          //                     decoration: BoxDecoration(
+          //                       color: themeController.currentTileTheme.accentColor,
+          //                       borderRadius: BorderRadius.circular(10),
+          //                       boxShadow: [
+          //                         BoxShadow(
+          //                           color: themeController.currentTileTheme.accentColor.withOpacity(0.5),
+          //                           blurRadius: 4,
+          //                           spreadRadius: 1,
+          //                         ),
+          //                       ],
+          //                     ),
+          //                   );
+          //                 },
+          //               ),
+          //             ],
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ],
+          // ),
           // Right side: Gift icon + Coin counter
           Row(
             children: [
@@ -203,8 +236,8 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                       child: themeController.currentTileTheme.rewardIconAsset != null
                           ? Image.asset(
                               themeController.currentTileTheme.rewardIconAsset!,
-                              height: 36,
-                              width: 36,
+                              height: 9.w,
+                              width: 9.w,
                               fit: BoxFit.contain,
                               color: canClaim ? null : Colors.white.withOpacity(0.3),
                               colorBlendMode: canClaim ? null : BlendMode.modulate,
@@ -214,25 +247,25 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                               color: canClaim
                                   ? themeController.currentTileTheme.accentColor
                                   : Colors.white38,
-                              size: 32,
+                              size: 8.w,
                             ),
                     ),
                     if (canClaim)
-                      const Positioned(
-                        top: -3,
-                        right: -3,
+                      Positioned(
+                        top: -0.5.h,
+                        right: -0.5.w,
                         child: CircleAvatar(
-                          radius: 5,
+                          radius: 1.w,
                           backgroundColor: Colors.redAccent,
                         ),
                       ),
                   ],
                 ),
               ),
-              const SizedBox(width: 14),
+              SizedBox(width: 3.w),
               // Coin counter
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
                 decoration: themeController.currentTileTheme.coinImageAsset != null
                     ? BoxDecoration(
                         image: DecorationImage(
@@ -247,16 +280,16 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                 child: Row(
                   children: [
                     if (themeController.currentTileTheme.coinIconAsset != null)
-                      Image.asset(themeController.currentTileTheme.coinIconAsset!, width: 20, height: 20),
-                    const SizedBox(width: 8),
+                      Image.asset(themeController.currentTileTheme.coinIconAsset!, width: 5.w, height: 5.w),
+                    SizedBox(width: 2.w),
                     Text(
                       '${userStats.user.value.coins}',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.sp),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 2.w),
               // Settings Icon
               IconButton(
                 onPressed: () {
@@ -266,7 +299,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                 icon: Icon(
                   Icons.settings_rounded,
                   color: themeController.currentTileTheme.accentColor,
-                  size: 28,
+                  size: 7.w,
                 ),
               ),
             ],
@@ -275,6 +308,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
       ),
     );
   }
+
 
   Widget _buildHero(ThemeController themeController) {
     final theme = themeController.currentTileTheme;
@@ -286,9 +320,9 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
           'TIC-TAC',
           style: TextStyle(
             fontFamily: theme.fontFamily,
-            fontSize: 72,
+            fontSize: 28.sp,
             fontWeight: FontWeight.w300,
-            letterSpacing: 8,
+            letterSpacing: 2.w,
             color: themeController.currentThemeData.primaryColor,
           ),
         ),
@@ -296,13 +330,14 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
           'INFINITY',
           style: TextStyle(
             fontFamily: theme.fontFamily,
-            fontSize: 36,
+            fontSize: 28.sp,
             fontWeight: FontWeight.w300,
-            letterSpacing: 12,
+            letterSpacing: 3.w,
             color: themeController.currentThemeData.colorScheme.secondary,
           ),
         ),
       ],
+
     );
 
     if (isNeon) {
@@ -330,13 +365,14 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
 
     return Column(
       children: [
-        Text('UNLOCKED ENVIRONMENTS', style: TextStyle( letterSpacing: 2, fontSize: 16, color: themeController.currentThemeData.colorScheme.secondary)),
-        const SizedBox(height: 16),
+        Text('UNLOCKED ENVIRONMENTS', style: TextStyle( letterSpacing: 2, fontSize: 12.sp, color: themeController.currentThemeData.colorScheme.secondary)),
+        SizedBox(height: 2.h),
         SizedBox(
-          height: 120,
+          height: 15.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: 5.w),
+
             itemCount: unlockedTypes.length,
             itemBuilder: (context, index) {
               final type = unlockedTypes[index];
@@ -368,8 +404,8 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
-        margin: const EdgeInsets.only(right: 16),
-        width: 100,
+        margin: EdgeInsets.only(right: 4.w),
+        width: 25.w,
         decoration: BoxDecoration(
           color: theme.boardColor,
           image: theme.homeBackgroundImage != null || theme.backgroundImage != null
@@ -388,6 +424,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
               ? [BoxShadow(color: theme.accentColor.withOpacity(0.3), blurRadius: 10, spreadRadius: 2)]
               : [],
         ),
+
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -422,8 +459,8 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
     final isNeon = theme.soundPath.contains('neon');
 
     Widget widget = iconData is String
-        ? Image.asset(iconData, height: 24, width: 24)
-        : Icon(iconData as IconData, color: color, size: 24);
+        ? Image.asset(iconData, height: 6.w, width: 6.w)
+        : Icon(iconData as IconData, color: color, size: 6.w);
 
     if (isNeon) {
       widget = NeonFlicker(child: widget, repeat: true);
@@ -435,7 +472,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
   Widget _buildHighLevelHubs(BuildContext context, ThemeController themeController) {
     final theme = themeController.currentTileTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: EdgeInsets.symmetric(horizontal: 6.w),
       child: Row(
         children: [
           Expanded(
@@ -450,7 +487,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
               imageAsset: theme.shopIconAsset,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 4.w),
           Expanded(
             child: _buildHubCard(
               'Leaderboard',
@@ -469,6 +506,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
     );
   }
 
+
   Widget _buildHubCard(String title, IconData icon, Color color, VoidCallback onTap, {String? imageAsset, bool isComingSoon = false}) {
     final isWood = imageAsset != null;
     return ClipRRect(
@@ -479,7 +517,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
             onTap: onTap,
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: EdgeInsets.symmetric(vertical: 1.h),
               decoration: BoxDecoration(
                 color: isWood ? Colors.transparent : color.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(24),
@@ -490,15 +528,15 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                 child: Column(
                   children: [
                     isWood
-                        ? Image.asset(imageAsset, height: 52, width: 52)
-                        : Icon(icon, color: color, size: 32),
-                    const SizedBox(height: 4),
+                        ? Image.asset(imageAsset, height: 12.w, width: 12.w)
+                        : Icon(icon, color: color, size: 8.w),
+                    SizedBox(height: 0.5.h),
                     Text(
                       title,
                       style: TextStyle(
                         color: isWood ? Colors.black : color,
                         fontWeight: FontWeight.bold,
-                        fontSize: 20,
+                        fontSize: 15.sp,
                       ),
                     ),
                   ],
@@ -508,20 +546,20 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
           ),
           if (isComingSoon)
             Positioned(
-              top: 8,
-              right: -22,
+              top: 1.h,
+              right: -5.w,
               child: Transform.rotate(
                 angle: 0.78, // 45 degrees
                 child: Container(
-                  width: 80,
+                  width: 20.w,
                   color: Colors.amber,
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: const Text(
+                  padding: EdgeInsets.symmetric(vertical: 0.2.h),
+                  child: Text(
                     'SOON',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 8,
+                      fontSize: 6.sp,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1,
                     ),
@@ -529,6 +567,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                 ),
               ),
             ),
+
         ],
       ),
     );
@@ -565,13 +604,13 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
 
     if (buttonImage != null) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10,),
+        padding: EdgeInsets.symmetric(horizontal: 2.w),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(20),
           child: Container(
             width: double.infinity,
-            height: 74,
+            height: 9.h,
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(buttonImage),
@@ -583,14 +622,14 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(icon, size: 32, color: Colors.white),
-                const SizedBox(width: 12),
+                Icon(icon, size: 8.w, color: Colors.white),
+                SizedBox(width: 3.w),
                 Padding(
                   padding: const EdgeInsets.only(top: 2), // Visual adjustment for baseline
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 17.sp,
                       letterSpacing: 2,
                       color: Colors.white,
                       fontFamily: theme.fontFamily,
@@ -605,19 +644,19 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
       child: SizedBox(
         width: double.infinity,
-        height: 64,
+        height: 8.h,
         child: ElevatedButton.icon(
           onPressed: onTap,
-          icon: Icon(icon, size: 32),
+          icon: Icon(icon, size: 8.w),
           label: Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 22, 
+                fontSize: 17.sp, 
                 fontWeight: FontWeight.bold, 
                 letterSpacing: 2,
                 fontFamily: theme.fontFamily,
@@ -636,6 +675,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
     );
   }
 
+
   void _showHowToPlay(BuildContext context) {
     final theme = Get.find<ThemeController>().currentTileTheme;
 
@@ -644,45 +684,45 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
         child: Material(
           type: MaterialType.transparency,
           child: Container(
-            width: MediaQuery.of(context).size.width * 0.85,
-            padding: const EdgeInsets.all(28),
+            width: 85.w,
+            padding: EdgeInsets.all(5.w),
             decoration: BoxDecoration(
-              color: Color.lerp(theme.backgroundColor, Colors.black, 0.4),
+              color: Color.lerp(theme.backgroundColor, Colors.black, 0.5),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: theme.accentColor.withOpacity(0.3), width: 2),
               boxShadow: [
                 BoxShadow(
-                  color: theme.accentColor.withOpacity(0.15),
-                  blurRadius: 30,
-                  spreadRadius: 5,
+                  color: theme.accentColor.withOpacity(0.2),
+                  blurRadius: 20,
+                  spreadRadius: 2,
                 )
               ],
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.help_outline_rounded, color: theme.accentColor, size: 40),
-                const SizedBox(height: 16),
+                Icon(Icons.help_outline_rounded, color: theme.accentColor, size: 10.w),
+                SizedBox(height: 2.h),
                 Text(
                   'HOW TO PLAY',
                   style: TextStyle(
                     fontFamily: theme.fontFamily,
-                    fontSize: 26,
+                    fontSize: 20.sp,
                     letterSpacing: 4,
                     color: theme.accentColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 3.h),
                 _buildRuleItem('1. Standard Tic-Tac-Toe 3x3 grid.', theme),
                 _buildRuleItem('2. Max 3 pieces per player on board.', theme),
                 _buildRuleItem('3. 4th piece removes your oldest.', theme),
                 _buildRuleItem('4. Oldest piece fades to warn you.', theme),
                 _buildRuleItem('5. Hold floating "X" icon to EXIT.', theme),
-                const SizedBox(height: 32),
+                SizedBox(height: 4.h),
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 6.h,
                   child: ElevatedButton(
                     onPressed: () => Get.back(),
                     style: ElevatedButton.styleFrom(
@@ -697,7 +737,8 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                         fontFamily: theme.fontFamily,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
-                        color: Colors.white
+                        color: Colors.white,
+                        fontSize: 14.sp,
                       ),
                     ),
                   ),
@@ -705,6 +746,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
               ],
             ),
           ),
+
         ),
       ),
       barrierColor: Colors.black54,
@@ -713,18 +755,18 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
 
   Widget _buildRuleItem(String text, TileTheme theme) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: EdgeInsets.symmetric(vertical: 1.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.check_circle_outline_rounded, color: theme.accentColor, size: 20),
-          const SizedBox(width: 12),
+          Icon(Icons.check_circle_outline_rounded, color: theme.accentColor, size: 5.w),
+          SizedBox(width: 3.w),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
                 color: Colors.white.withOpacity(0.9),
-                fontSize: 15,
+                fontSize: 16.sp,
                 fontFamily: theme.fontFamily,
                 height: 1.4,
               ),
@@ -734,6 +776,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
       ),
     );
   }
+
 
   Widget _buildRuleItem2(String text) {
     return Padding(
@@ -757,8 +800,8 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
         child: Material(
           type: MaterialType.transparency,
           child: Container(
-            width: MediaQuery.of(context).size.width * 0.85,
-            padding: const EdgeInsets.all(24),
+            width: 85.w,
+            padding: EdgeInsets.all(5.w),
             decoration: BoxDecoration(
               color: Color.lerp(theme.backgroundColor, Colors.black, 0.4),
               borderRadius: BorderRadius.circular(20),
@@ -778,20 +821,21 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                   'CHOOSE DIFFICULTY',
                   style: TextStyle(
                     fontFamily: theme.fontFamily,
-                    fontSize: 24,
+                    fontSize: 18.sp,
                     letterSpacing: 4,
                     color: theme.accentColor,
                   ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 3.h),
                 _buildDifficultyButton('EASY', AIDifficulty.easy, theme, Icons.sentiment_satisfied_alt_rounded),
-                const SizedBox(height: 12),
+                SizedBox(height: 1.5.h),
                 _buildDifficultyButton('MEDIUM', AIDifficulty.medium, theme, Icons.sentiment_neutral_rounded),
-                const SizedBox(height: 12),
+                SizedBox(height: 1.5.h),
                 _buildDifficultyButton('EXPERT', AIDifficulty.expert, theme, Icons.sentiment_very_dissatisfied_rounded),
               ],
             ),
           ),
+
         ),
       ),
     );
@@ -811,7 +855,7 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
         },
         borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+          padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 5.w),
           decoration: BoxDecoration(
             color: theme.accentColor.withOpacity(0.05),
             borderRadius: BorderRadius.circular(16),
@@ -819,22 +863,23 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
           ),
           child: Row(
             children: [
-              Icon(icon, color: theme.accentColor),
-              const SizedBox(width: 16),
+              Icon(icon, color: theme.accentColor, size: 6.w),
+              SizedBox(width: 4.w),
               Text(
                 label,
                 style: TextStyle(
                   color: Colors.white,
                   fontFamily: theme.fontFamily,
-                  fontSize: 18,
+                  fontSize: 14.sp,
                   letterSpacing: 2,
                 ),
               ),
               const Spacer(),
-              const Icon(Icons.chevron_right_rounded, color: Colors.white24),
+              Icon(Icons.chevron_right_rounded, color: Colors.white24, size: 5.w),
             ],
           ),
         ),
+
       ),
     );
   }

@@ -5,6 +5,8 @@ import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
+import 'package:sizer/sizer.dart';
+
 
 class StoreView extends GetView<UserStatsController> {
   const StoreView({super.key});
@@ -58,17 +60,19 @@ class StoreView extends GetView<UserStatsController> {
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
                         color: Colors.white,
+                        fontSize: 18.sp,
                       ),
                     ),
+
                     centerTitle: true,
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     actions: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(horizontal: 4.w),
                         child: Center(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.6.h),
                             decoration: BoxDecoration(
                               color: Colors.amber.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(20),
@@ -78,30 +82,32 @@ class StoreView extends GetView<UserStatsController> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 if (currentTheme.coinIconAsset != null)
-                                  Image.asset(currentTheme.coinIconAsset!, width: 18, height: 18)
+                                  Image.asset(currentTheme.coinIconAsset!, width: 4.5.w, height: 4.5.w)
                                 else
-                                  const Icon(Icons.monetization_on, color: Colors.amber, size: 18),
-                                const SizedBox(width: 4),
+                                  Icon(Icons.monetization_on, color: Colors.amber, size: 4.5.w),
+                                SizedBox(width: 1.5.w),
                                 Text(
                                   '${controller.user.value.coins}',
-                                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.amber),
+                                  style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber, fontSize: 12.sp),
                                 ),
                               ],
                             ),
                           ),
                         ),
                       ),
+
                     ],
                   ),
                   Expanded(
                     child: GridView.builder(
-                      padding: const EdgeInsets.all(20),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      padding: EdgeInsets.all(5.w),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        mainAxisSpacing: 20,
-                        crossAxisSpacing: 20,
+                        mainAxisSpacing: 4.w,
+                        crossAxisSpacing: 4.w,
                         childAspectRatio: 0.75,
                       ),
+
                       itemCount: ThemeType.values.length,
                       itemBuilder: (context, index) {
                         final type = ThemeType.values[index];
@@ -172,11 +178,11 @@ class StoreView extends GetView<UserStatsController> {
               children: [
                 // Preview Grid
                 Padding(
-                  padding: const EdgeInsets.all(12.0),
+                  padding: EdgeInsets.all(3.w),
                   child: GridView.count(
                     crossAxisCount: 3,
-                    crossAxisSpacing: 4,
-                    mainAxisSpacing: 4,
+                    crossAxisSpacing: 1.w,
+                    mainAxisSpacing: 1.w,
                     physics: const NeverScrollableScrollPhysics(),
                     children: List.generate(9, (index) {
                       if (index == 4 || index == 2) {
@@ -186,15 +192,16 @@ class StoreView extends GetView<UserStatsController> {
                         
                         return iconData is String 
                             ? Padding(
-                                padding: const EdgeInsets.all(2.0),
+                                padding: EdgeInsets.all(0.5.w),
                                 child: Image.asset(iconData),
                               )
-                            : Icon(iconData as IconData, color: color, size: 20);
+                            : Icon(iconData as IconData, color: color, size: 5.w);
                       }
                       return Container(decoration: BoxDecoration(color: theme.backgroundColor.withOpacity(0.3), borderRadius: BorderRadius.circular(4)));
                     }),
                   ),
                 ),
+
                 if (!isUnlocked)
                   Container(
                     width: double.infinity,
@@ -206,25 +213,26 @@ class StoreView extends GetView<UserStatsController> {
                     child: Icon(
                       isComingSoon ? Icons.access_time_filled_rounded : Icons.lock_outline, 
                       color: Colors.white, 
-                      size: 40
+                      size: 10.w
                     ),
                   ),
+
                 if (isComingSoon)
                   Positioned(
-                    top: 10,
-                    right: -25,
+                    top: 1.h,
+                    right: -6.w,
                     child: Transform.rotate(
                       angle: 0.78, // 45 degrees
                       child: Container(
-                        width: 100,
-                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        width: 25.w,
+                        padding: EdgeInsets.symmetric(vertical: 0.5.h),
                         color: Colors.amber,
-                        child: const Text(
+                        child: Text(
                           'SOON',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.black,
-                            fontSize: 10,
+                            fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1,
                           ),
@@ -232,53 +240,57 @@ class StoreView extends GetView<UserStatsController> {
                       ),
                     ),
                   ),
+
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: EdgeInsets.all(3.w),
             child: Column(
               children: [
                 Text(
                   type.name.capitalizeFirst!.replaceAll('Theme', '').replaceAll('OLED', '').replaceAll('Arcade', '').replaceAll('Temple', '').replaceAll('Jelly', '').trim().toUpperCase(),
                   style: TextStyle(
                     fontWeight: FontWeight.bold, 
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontFamily: theme.fontFamily,
                     color: Colors.white,
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 1.h),
+
                 if (!isUnlocked && !isComingSoon)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (theme.coinIconAsset != null)
-                        Image.asset(theme.coinIconAsset!, width: 14, height: 14)
+                        Image.asset(theme.coinIconAsset!, width: 3.5.w, height: 3.5.w)
                       else
-                        const Icon(Icons.monetization_on, color: Colors.amber, size: 14),
-                      const SizedBox(width: 4),
+                        Icon(Icons.monetization_on, color: Colors.amber, size: 3.5.w),
+                      SizedBox(width: 1.w),
                       Text(
                         '${theme.price}', 
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold, 
                           color: Colors.amber,
-                          fontSize: 12,
+                          fontSize: 9.sp,
                         ),
                       ),
                     ],
                   )
+
                 else if (isComingSoon)
                   Text(
                     'DEVELOPING...',
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.5),
-                      fontSize: 10,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                const SizedBox(height: 12),
+                SizedBox(height: 1.5.h),
+
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
@@ -298,7 +310,7 @@ class StoreView extends GetView<UserStatsController> {
                           ? Colors.grey.withOpacity(0.2) 
                           : (isUnlocked ? theme.accentColor : (canAfford ? Colors.white : Colors.grey)),
                       foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      padding: EdgeInsets.symmetric(vertical: 0.8.h),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: Text(
@@ -307,8 +319,9 @@ class StoreView extends GetView<UserStatsController> {
                           : (isUnlocked 
                              ? (isSelected ? 'EQUIPPED' : 'EQUIP') 
                              : (canAfford ? 'BUY NOW' : 'LOCKED')),
-                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold,color: Colors.white),
+                      style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold,color: Colors.white),
                     ),
+
                   ),
                 ),
               ],

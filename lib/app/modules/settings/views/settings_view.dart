@@ -4,6 +4,8 @@ import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/background_music_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/modules/settings/controllers/settings_controller.dart';
+import 'package:sizer/sizer.dart';
+
 
 class SettingsView extends GetView<SettingsController> {
   const SettingsView({super.key});
@@ -51,7 +53,7 @@ class SettingsView extends GetView<SettingsController> {
                 children: [
                   // Header
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
                     child: Row(
                       children: [
                         IconButton(
@@ -67,7 +69,7 @@ class SettingsView extends GetView<SettingsController> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 28,
+                              fontSize: 22.sp,
                               fontWeight: FontWeight.bold,
                               fontFamily: theme.fontFamily,
                               letterSpacing: 2,
@@ -80,14 +82,15 @@ class SettingsView extends GetView<SettingsController> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 48), // Spacer for balance
+                        SizedBox(width: 12.w), // Spacer for balance
                       ],
                     ),
                   ),
 
-                  Expanded(
+
+                        Expanded(
                     child: ListView(
-                      padding: const EdgeInsets.all(20),
+                      padding: EdgeInsets.all(5.w),
                       children: [
                         _buildSettingCard(
                           theme,
@@ -102,7 +105,7 @@ class SettingsView extends GetView<SettingsController> {
                           onVolumeChanged: (val) => musicController.updateVolume(val),
                           onVolumeEnd: (val) => musicController.saveSettings(),
                         ),
-                        const SizedBox(height: 20),
+                        SizedBox(height: 2.h),
                         _buildSettingCard(
                           theme,
                           title: 'Sound Effects',
@@ -117,13 +120,13 @@ class SettingsView extends GetView<SettingsController> {
                           onVolumeEnd: (val) => sfxController.saveSettings(),
                         ),
                         
-                        const SizedBox(height: 40),
+                        SizedBox(height: 4.h),
                         Center(
                           child: Text(
                             'Tic-Tac-Infinity v1.0',
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.5),
-                              fontSize: 12,
+                              fontSize: 16.sp,
                               fontFamily: theme.fontFamily,
                             ),
                           ),
@@ -131,6 +134,7 @@ class SettingsView extends GetView<SettingsController> {
                       ],
                     ),
                   ),
+
                 ],
               ),
             ),
@@ -151,7 +155,7 @@ class SettingsView extends GetView<SettingsController> {
     required Function(double) onVolumeEnd,
   }) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(5.w),
       decoration: BoxDecoration(
         color: Colors.black.withOpacity(0.4),
         borderRadius: BorderRadius.circular(20),
@@ -172,19 +176,20 @@ class SettingsView extends GetView<SettingsController> {
         children: [
           Row(
             children: [
-              Icon(icon, color: theme.accentColor, size: 28),
-              const SizedBox(width: 12),
+              Icon(icon, color: theme.accentColor, size: 7.w),
+              SizedBox(width: 3.w),
               Expanded(
                 child: Text(
                   title,
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
                     fontFamily: theme.fontFamily,
                   ),
                 ),
               ),
+
               Switch.adaptive(
                 value: isEnabled,
                 activeColor: theme.accentColor,
@@ -193,13 +198,13 @@ class SettingsView extends GetView<SettingsController> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 2.h),
           Row(
             children: [
               Icon(
                 volume == 0 ? Icons.volume_mute : Icons.volume_down,
                 color: Colors.white.withOpacity(0.7),
-                size: 20,
+                size: 5.w,
               ),
               Expanded(
                 child: Slider(
@@ -215,21 +220,22 @@ class SettingsView extends GetView<SettingsController> {
               Icon(
                 Icons.volume_up,
                 color: Colors.white.withOpacity(0.7),
-                size: 20,
+                size: 5.w,
               ),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 35),
+            padding: EdgeInsets.only(left: 8.w),
             child: Text(
               '${(volume * 100).toInt()}%',
               style: TextStyle(
                 color: theme.accentColor.withOpacity(0.8),
-                fontSize: 12,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
+
         ],
       ),
     );

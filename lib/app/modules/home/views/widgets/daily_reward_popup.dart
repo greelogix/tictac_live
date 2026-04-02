@@ -7,6 +7,8 @@ import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
 import 'package:tictacinfini/app/modules/game/views/widgets/confetti_system.dart';
+import 'package:sizer/sizer.dart';
+
 
 const _rewards = [50, 100, 150, 200, 300, 500, 1000];
 
@@ -89,28 +91,29 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
               animation: _cardScale,
               builder: (_, child) => Transform.scale(scale: _cardScale.value, child: child),
               child: Container(
-                width: 340,
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                width: 85.w,
+                padding: EdgeInsets.fromLTRB(5.w, 3.h, 5.w, 2.h),
                 decoration: _cardDecoration(theme),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _buildHeader(theme),
-                    const SizedBox(height: 20),
+                    SizedBox(height: 2.h),
                     _buildGrid(theme, stats),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 2.5.h),
                     _buildClaimButton(theme, stats),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 1.h),
                     TextButton(
                       onPressed: () => Navigator.of(context).pop(),
                       child: Text(
                         'Come Back Tomorrow',
-                        style: TextStyle(color: theme.textColorO, fontSize: 15, fontFamily: theme.fontFamily),
+                        style: TextStyle(color: theme.textColorO, fontSize: 15.sp, fontFamily: theme.fontFamily),
                       ),
                     ),
                   ],
                 ),
               ),
+
             ),
           ),
         ],
@@ -141,25 +144,26 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
     return Column(
       children: [
         theme.rewardIconAsset != null
-            ? Image.asset(theme.rewardIconAsset!, height: 60, width: 60, fit: BoxFit.contain)
-            : Icon(Icons.card_giftcard_rounded, color: theme.accentColor, size: 36),
-        const SizedBox(height: 8),
+            ? Image.asset(theme.rewardIconAsset!, height: 15.w, width: 15.w, fit: BoxFit.contain)
+            : Icon(Icons.card_giftcard_rounded, color: theme.accentColor, size: 9.w),
+        SizedBox(height: 1.h),
         Text(
           'DAILY REWARDS',
           style: TextStyle(
             fontFamily: theme.fontFamily,
-            fontSize: 22,
+            fontSize: 20.sp,
             color: theme.accentColor,
             letterSpacing: 3,
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 0.5.h),
         Text(
           '7-Day Journey',
-          style: GoogleFonts.inter(fontSize: 13, color: Colors.white54),
+          style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.white54),
         ),
       ],
     );
+
   }
 
   Widget _buildGrid(TileTheme theme, UserStatsController stats) {
@@ -172,26 +176,28 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
         Row(
           children: List.generate(4, (i) => Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(4),
+              padding: EdgeInsets.all(1.w),
               child: _buildDayTile(i, currentStreak, claimable, theme),
             ),
           )),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 0.5.h),
+
         // Row 2: Days 5, 6, and Day 7 (mega — 2x width)
         Row(
           children: [
-            Expanded(child: Padding(padding: const EdgeInsets.all(4), child: _buildDayTile(4, currentStreak, claimable, theme))),
-            Expanded(child: Padding(padding: const EdgeInsets.all(4), child: _buildDayTile(5, currentStreak, claimable, theme))),
+            Expanded(child: Padding(padding: EdgeInsets.all(1.w), child: _buildDayTile(4, currentStreak, claimable, theme))),
+            Expanded(child: Padding(padding: EdgeInsets.all(1.w), child: _buildDayTile(5, currentStreak, claimable, theme))),
             Expanded(
               flex: 2,
               child: Padding(
-                padding: const EdgeInsets.all(4),
+                padding: EdgeInsets.all(1.w),
                 child: _buildDayTile(6, currentStreak, claimable, theme, isMega: true),
               ),
             ),
           ],
         ),
+
       ],
     );
   }
@@ -208,7 +214,8 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      height: isMega ? 86 : 72,
+      height: isMega ? 10.h : 8.5.h,
+
       decoration: BoxDecoration(
         color: tileColor,
         borderRadius: theme.borderRadius,
@@ -228,42 +235,44 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (isClaimed)
-            const Icon(Icons.check_circle, color: Colors.greenAccent, size: 22)
+            Icon(Icons.check_circle, color: Colors.greenAccent, size: 5.w)
           else if (isLocked)
-            const Icon(Icons.lock, color: Colors.white24, size: 16)
+            Icon(Icons.lock, color: Colors.white24, size: 4.w)
           else if (isMega)
-            const Icon(Icons.auto_awesome, color: Colors.amber, size: 28)
+            Icon(Icons.auto_awesome, color: Colors.amber, size: 7.w)
           else
-            Icon(Icons.monetization_on, color: theme.accentColor, size: isMega ? 24 : 18),
-          const SizedBox(height: 4),
+            Icon(Icons.monetization_on, color: theme.accentColor, size: isMega ? 6.w : 4.5.w),
+          SizedBox(height: 0.5.h),
+
           Text(
             isMega ? '×${_rewards[dayIndex]}' : '+${_rewards[dayIndex]}',
             style: TextStyle(
               fontFamily: theme.fontFamily,
               color: isClaimed ? Colors.white38 : isAvailable ? theme.accentColor : theme.accentColor,
-              fontSize: isMega ? 18 : 14,
+              fontSize: isMega ? 16.sp : 14.sp,
               fontWeight: isMega ? FontWeight.w300 : FontWeight.normal,
             ),
           ),
           Text(
             'Day ${dayIndex + 1}',
-            style: TextStyle(fontSize: 12, color: isClaimed ? Colors.white38 : isAvailable ? theme.textColorO : theme.textColorO, fontFamily: theme.fontFamily),
+            style: TextStyle(fontSize: 12.sp, color: isClaimed ? Colors.white38 : isAvailable ? theme.textColorO : theme.textColorO, fontFamily: theme.fontFamily),
           ),
         ],
       ),
     );
+
   }
 
   Widget _buildClaimButton(TileTheme theme, UserStatsController stats) {
     final claimable = stats.canClaimReward() && !_claimed;
     return SizedBox(
       width: double.infinity,
-      height: 52,
+      height: 6.h,
       child: ElevatedButton.icon(
         onPressed: claimable ? _onClaim : null,
         icon: Icon(
           _claimed ? Icons.check_circle : Icons.redeem_rounded,
-          size: 22,
+          size: 5.w,
         ),
         label: Text(
           _claimed
@@ -272,7 +281,7 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
           style: TextStyle(
             fontFamily: theme.fontFamily,
             fontWeight: FontWeight.bold,
-            fontSize: 15,
+            fontSize: 16.sp,
             letterSpacing: 0.5,
           ),
         ),
@@ -284,6 +293,7 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
         ),
       ),
     );
+
   }
 }
 

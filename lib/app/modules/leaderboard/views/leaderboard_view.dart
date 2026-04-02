@@ -8,6 +8,8 @@ import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:sizer/sizer.dart';
+
 
 class LeaderboardView extends GetView<UserStatsController> {
   const LeaderboardView({super.key});
@@ -62,20 +64,23 @@ class LeaderboardView extends GetView<UserStatsController> {
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
                         color: currentTheme.accentColor,
+                        fontSize: 18.sp,
                       ),
                     ),
+
                     centerTitle: true,
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                   ),
                   Expanded(
                     child: Obx(() => ListView.builder(
-                          padding: const EdgeInsets.all(20),
+                          padding: EdgeInsets.all(5.w),
+
                           itemCount: controller.highScores.length,
                           itemBuilder: (context, index) {
                             final streak = controller.highScores[index];
                             return Container(
-                              margin: const EdgeInsets.only(bottom: 16),
+                              margin: EdgeInsets.only(bottom: 2.h),
                               decoration: BoxDecoration(
                                 color: Colors.black.withOpacity(0.4),
                                 borderRadius: BorderRadius.circular(16),
@@ -83,6 +88,7 @@ class LeaderboardView extends GetView<UserStatsController> {
                                   color: currentTheme.accentColor.withOpacity(0.3),
                                   width: 1.5,
                                 ),
+
                                 boxShadow: [
                                   BoxShadow(
                                     color: currentTheme.accentColor.withOpacity(0.1),
@@ -92,10 +98,10 @@ class LeaderboardView extends GetView<UserStatsController> {
                                 ],
                               ),
                               child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
                                 leading: Container(
-                                  width: 40,
-                                  height: 40,
+                                  width: 10.w,
+                                  height: 10.w,
                                   decoration: BoxDecoration(
                                     color: currentTheme.accentColor.withOpacity(0.2),
                                     shape: BoxShape.circle,
@@ -106,16 +112,17 @@ class LeaderboardView extends GetView<UserStatsController> {
                                     style: TextStyle(
                                       color: currentTheme.accentColor,
                                       fontWeight: FontWeight.w900,
-                                      fontSize: 18,
+                                      fontSize: 14.sp,
                                       fontFamily: currentTheme.fontFamily,
                                     ),
                                   ),
                                 ),
+
                                 title: Text(
                                   'WIN STREAK',
                                   style: TextStyle(
                                     color: Colors.white70,
-                                    fontSize: 10,
+                                    fontSize: 8.sp,
                                     letterSpacing: 1.5,
                                     fontWeight: FontWeight.bold,
                                     fontFamily: currentTheme.fontFamily,
@@ -125,7 +132,7 @@ class LeaderboardView extends GetView<UserStatsController> {
                                   '$streak GAMES',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 22,
+                                    fontSize: 17.sp,
                                     fontWeight: FontWeight.w900,
                                     fontFamily: currentTheme.fontFamily,
                                   ),
@@ -133,8 +140,9 @@ class LeaderboardView extends GetView<UserStatsController> {
                                 trailing: Icon(
                                   Icons.emoji_events_rounded,
                                   color: index == 0 ? Colors.amber : (index == 1 ? Colors.grey : Colors.brown),
-                                  size: 32,
+                                  size: 8.w,
                                 ),
+
                               ),
                             );
                           },

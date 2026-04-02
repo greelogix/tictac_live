@@ -7,6 +7,8 @@ import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/game_controller.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tictacinfini/app/modules/game/views/widgets/confetti_system.dart';
+import 'package:sizer/sizer.dart';
+
 
 class VictoryDashboardPopup extends StatefulWidget {
   final TileTheme theme;
@@ -96,20 +98,22 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
 
   Widget _buildPiece(dynamic pieceData, Color color) {
     if (pieceData is IconData) {
-      return Icon(pieceData, size: 80, color: color);
+      return Icon(pieceData, size: 20.w, color: color);
     } else if (pieceData is String) {
-      return Image.asset(pieceData, width: 80, height: 80, color: widget.theme.vanishingType == VanishingType.desaturate ? color : null);
+      return Image.asset(pieceData, width: 20.w, height: 20.w, color: widget.theme.vanishingType == VanishingType.desaturate ? color : null);
     }
     return const SizedBox.shrink();
   }
 
+
   TextStyle? _getThemeTextStyle(double fontSize, FontWeight weight, Color color) {
-    TextStyle style = TextStyle(fontSize: fontSize, fontWeight: weight, color: color, fontFamily: widget.theme.fontFamily);
+    TextStyle style = TextStyle(fontSize: fontSize.sp, fontWeight: weight, color: color, fontFamily: widget.theme.fontFamily);
     if (widget.theme.fontFamily == null) {
-      style = GoogleFonts.inter(fontSize: fontSize, fontWeight: weight, color: color);
+      style = GoogleFonts.inter(fontSize: fontSize.sp, fontWeight: weight, color: color);
     }
     return style;
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -148,10 +152,11 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                 return Transform.scale(
                   scale: _cardScale.value,
                   child: Container(
-                    width: 320,
-                    height: 450,
-                    padding: const EdgeInsets.all(24),
+                    width: 80.w,
+                    height: 55.h,
+                    padding: EdgeInsets.all(5.w),
                     decoration: BoxDecoration(
+
                       color: widget.theme.backgroundColor == Colors.transparent 
                             ? Colors.grey.shade900 
                             : widget.theme.backgroundColor,
@@ -176,8 +181,9 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                         // Header
                         Text(
                           titleText,
-                          style: _getThemeTextStyle(36, FontWeight.bold, widget.theme.accentColor),
+                          style: _getThemeTextStyle(28, FontWeight.bold, widget.theme.accentColor),
                         ),
+
                         
                         // Winner Info
                         if (!isTie)
@@ -187,9 +193,10 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                               animation: _pulseController,
                               builder: (context, child) {
                                 return Container(
-                                  padding: const EdgeInsets.all(20),
+                                  padding: EdgeInsets.all(4.w),
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
+
                                     boxShadow: [
                                       BoxShadow(
                                         color: winnerColor.withOpacity(0.2 + (_pulseController.value * 0.3)),
@@ -206,22 +213,25 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                         
                         // Reward Section
                         if (widget.coinReward > 0 || widget.coinReward < 0 || widget.xpReward > 0) ...[
-                          const SizedBox(height: 10),
+                          SizedBox(height: 1.h),
                           Column(
                             children: [
+
                               if (widget.coinReward != 0)
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
                                       'Coins: ',
-                                      style: _getThemeTextStyle(20, FontWeight.w500, Colors.white70),
+                                      style: _getThemeTextStyle(18, FontWeight.w500, widget.theme.textColorX),
                                     ),
+
                                     Text(
                                       widget.coinReward > 0 ? '+${_coinRoll.value}' : '${_coinRoll.value}',
-                                      style: _getThemeTextStyle(28, FontWeight.bold, widget.coinReward > 0 ? Colors.greenAccent : Colors.redAccent),
+                                      style: _getThemeTextStyle(22, FontWeight.bold, widget.coinReward > 0 ? Colors.greenAccent : Colors.redAccent),
                                     ),
-                                    const SizedBox(width: 8),
+                                    SizedBox(width: 2.w),
+
                                     // Simulated animated Coin
                                     AnimatedBuilder(
                                       animation: _pulseController,
@@ -232,28 +242,30 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                                         );
                                       },
                                       child: widget.theme.coinIconAsset != null 
-                                          ? Image.asset(widget.theme.coinIconAsset!, width: 24, height: 24)
-                                          : const Icon(Icons.monetization_on, color: Colors.amber, size: 28),
+                                          ? Image.asset(widget.theme.coinIconAsset!, width: 6.w, height: 6.w)
+                                          : Icon(Icons.monetization_on, color: Colors.amber, size: 7.w),
                                     ),
+
                                   ],
                                 ),
-                              if (widget.xpReward > 0) ...[
-                                const SizedBox(height: 8),
+                               if (widget.xpReward > 0) ...[
+                                SizedBox(height: 1.h),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
+
                                   children: [
                                     Text(
                                       'XP: ',
-                                      style: _getThemeTextStyle(20, FontWeight.w500, widget.theme.textColorX),
+                                      style: _getThemeTextStyle(18, FontWeight.w500, widget.theme.textColorX),
                                     ),
+
                                     Text(
-                                      '+${widget.xpReward}',
-                                      style: _getThemeTextStyle(28, FontWeight.bold, widget.theme.accentColor),
+                                      ' +${widget.xpReward}',
+                                      style: _getThemeTextStyle(22, FontWeight.bold, widget.theme.accentColor),
                                     ),
-                                    const SizedBox(width: 8),
-                                    Icon(Icons.star, color: widget.theme.accentColor, size: 28),
                                   ],
                                 ),
+
                               ],
                             ],
                           ),
@@ -261,6 +273,7 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                         if (widget.coinReward == 0 && widget.xpReward == 0) ...[
                           Text('Friendly Match', style: _getThemeTextStyle(16, FontWeight.normal, Colors.white54)),
                         ],
+
   
                         const Spacer(),
   
@@ -286,25 +299,27 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: widget.theme.accentColor,
                                     foregroundColor: widget.theme.backgroundColor == Colors.transparent ? Colors.white : Colors.black,
-                                    minimumSize: const Size(double.infinity, 50),
+                                    minimumSize: Size(double.infinity, 6.h),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                     elevation: 5,
                                   ),
-                                  child: Text('PLAY AGAIN', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w300, letterSpacing: 1.2,color: widget.theme.textColorO)),
+                                  child: Text('PLAY AGAIN', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w300, letterSpacing: 1.2,color: widget.theme.textColorO)),
                                 ),
                               ),
-                              const SizedBox(height: 12),
+                              SizedBox(height: 1.5.h),
+
                               // Secondary Button
                               OutlinedButton(
                                 onPressed: _mainMenu,
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Colors.white,
-                                  minimumSize: const Size(double.infinity, 45),
+                                  minimumSize: Size(double.infinity, 5.5.h),
                                   side: const BorderSide(color: Colors.white38),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
-                                child: const Text('MAIN MENU', style: TextStyle(fontSize: 16)),
+                                child: Text('MAIN MENU', style: TextStyle(fontSize: 18.sp)),
                               ),
+
                             ],
                           ),
                         ),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/core/widgets/neon_flicker.dart';
 
+import 'package:sizer/sizer.dart';
+
 class GameTile extends StatelessWidget {
   final String content;
   final bool isOldest;
@@ -70,15 +72,16 @@ class GameTile extends StatelessWidget {
       opacity: opacity,
       child: iconData is String
           ? Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(2.w),
               child: Image.asset(iconData),
             )
           : Icon(
               iconData as IconData,
               color: color,
-              size: 48,
+              size: 35.sp,
             ),
     );
+
 
     // Add flicker effect for Neon theme
     if (theme.soundPath.contains('neon')) {

@@ -7,6 +7,8 @@ import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import '../controllers/game_controller.dart';
 import 'widgets/game_tile.dart';
+import 'package:sizer/sizer.dart';
+
 
 class GameView extends StatefulWidget {
   const GameView({super.key});
@@ -101,24 +103,26 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
             ? Colors.transparent 
             : themeController.currentThemeData.scaffoldBackgroundColor,
         appBar: AppBar(
-          toolbarHeight: 70,
+          toolbarHeight: 8.h,
           title: Text(
             'TIC-TAC-INFINITY',
             style: TextStyle(
               color: currentTheme.accentColor, 
               fontWeight: FontWeight.w900,
-              fontSize: 22,
+              fontSize: 18.sp,
               letterSpacing: 2,
               fontFamily: currentTheme.fontFamily,
             ),
           ),
+
           centerTitle: true,
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: Container(),
           bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4),
+            preferredSize: Size.fromHeight(0.5.h),
             child: LinearProgressIndicator(
+
               value: controller.timerProgress.value,
               backgroundColor: Colors.white.withOpacity(0.1),
               valueColor: AlwaysStoppedAnimation<Color>(
@@ -165,41 +169,44 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
             Column(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
                   color: themeController.currentThemeData.colorScheme.surface.withOpacity(0.3),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.account_balance_wallet_outlined, color: Colors.amber, size: 20),
-                          const SizedBox(width: 4),
-                          Text('Bank: ${userStats.user.value.coins}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Icon(Icons.account_balance_wallet_outlined, color: Colors.amber, size: 5.w),
+                          SizedBox(width: 1.w),
+                          Text('Bank: ${userStats.user.value.coins}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp)),
                         ],
                       ),
                       Row(
                         children: [
-                          Icon(Icons.local_fire_department, color: currentTheme.accentColor, size: 20),
-                          const SizedBox(width: 4),
-                          Text('Streak: ${userStats.user.value.winStreak}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Icon(Icons.local_fire_department, color: currentTheme.accentColor, size: 5.w),
+                          SizedBox(width: 1.w),
+                          Text('Streak: ${userStats.user.value.winStreak}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp)),
                         ],
                       ),
                     ],
                   ),
                 ),
+
                 const Spacer(),
                 Text(
                   controller.gameState.value == GameState.winner
                       ? 'Winner: ${controller.winner.value}'
                       : '${controller.isXTurn.value ? "X" : "O"}\'s Turn',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  style: TextStyle(
                         fontWeight: FontWeight.bold,
+                        fontSize: 22.sp,
                         color: controller.gameState.value == GameState.winner
                             ? (controller.winner.value == 'X' ? currentTheme.textColorX : currentTheme.textColorO)
                             : (controller.isXTurn.value ? currentTheme.textColorX : currentTheme.textColorO),
                       ),
                 ),
-                const SizedBox(height: 40),
+                SizedBox(height: 4.h),
+
                 AspectRatio(
                   aspectRatio: 1,
                   child: Padding(
@@ -209,11 +216,12 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
                         GridView.builder(
                           padding: EdgeInsets.zero,
                           physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 3.w,
+                            mainAxisSpacing: 3.w,
                           ),
+
                           itemCount: 9,
                           itemBuilder: (context, index) {
                             final content = controller.board[index];
@@ -296,18 +304,18 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
               alignment: Alignment.center,
               children: [
                 SizedBox(
-                  width: 60,
-                  height: 60,
+                  width: 15.w,
+                  height: 15.w,
                   child: CircularProgressIndicator(
                     value: _exitController.value,
-                    strokeWidth: 5,
+                    strokeWidth: 1.2.w,
                     color: theme.accentColor,
                     backgroundColor: Colors.white10,
                   ),
                 ),
                 Container(
-                  width: 48,
-                  height: 48,
+                  width: 12.w,
+                  height: 12.w,
                   decoration: BoxDecoration(
                     color: Colors.black54,
                     shape: BoxShape.circle,
@@ -315,6 +323,7 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
                       color: theme.accentColor.withOpacity(0.4 + (_exitController.value * 0.6)),
                       width: 2,
                     ),
+
                     boxShadow: [
                       if (_exitController.value > 0)
                         BoxShadow(
@@ -348,9 +357,10 @@ class WinningLinePainter extends CustomPainter {
 
     final paint = Paint()
       ..color = color.withOpacity(0.8)
-      ..strokeWidth = 10
+      ..strokeWidth = 2.5.w
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
+
 
     final double cellSize = (size.width - 24) / 3;
     
