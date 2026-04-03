@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
     return Sizer(
       builder: (context, orientation, deviceType) {
         return Obx(() => GetMaterialApp(
-          title: 'Tic-Tac-Infinity',
+          title: 'Tic Tac Infini',
           debugShowCheckedModeBanner: false,
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
