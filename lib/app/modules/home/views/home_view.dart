@@ -777,7 +777,6 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
     );
   }
 
-
   Widget _buildRuleItem2(String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
