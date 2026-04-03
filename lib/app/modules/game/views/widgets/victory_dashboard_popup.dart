@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/game_controller.dart';

@@ -46,8 +46,7 @@ class GameTile extends StatelessWidget {
                 case VanishingType.desaturate:
                   return FadeTransition(opacity: animation, child: child);
                 case VanishingType.opacity:
-                default:
-                  return FadeTransition(opacity: animation, child: child);
+                return FadeTransition(opacity: animation, child: child);
               }
             },
             child: content.isEmpty
