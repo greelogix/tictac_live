@@ -1,10 +1,10 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tictacinfini/app/core/theme/app_fonts.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/game_controller.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:tictacinfini/app/modules/game/views/widgets/confetti_system.dart';
 import 'package:sizer/sizer.dart';
 
@@ -108,7 +108,7 @@ class _VictoryDashboardPopupState extends State<VictoryDashboardPopup> with Tick
   TextStyle? _getThemeTextStyle(double fontSize, FontWeight weight, Color color) {
     TextStyle style = TextStyle(fontSize: fontSize.sp, fontWeight: weight, color: color, fontFamily: widget.theme.fontFamily);
     if (widget.theme.fontFamily == null) {
-      style = GoogleFonts.inter(fontSize: fontSize.sp, fontWeight: weight, color: color);
+      style = AppFonts.outfit(fontSize: fontSize.sp, fontWeight: weight, color: color);
     }
     return style;
   }

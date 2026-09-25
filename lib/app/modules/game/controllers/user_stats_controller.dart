@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:tictacinfini/app/core/playables/playables_service.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/data/models/user_model.dart';
 import 'package:tictacinfini/app/data/services/storage_service.dart';
@@ -26,6 +27,18 @@ class UserStatsController extends GetxController {
   void _saveStats() {
     _storage.saveUser(user.value);
     _updateHighScores(user.value.winStreak);
+    _sendPlayablesScore();
+  }
+
+  void _sendPlayablesScore() {
+    if (!Get.isRegistered<PlayablesService>()) return;
+    // Best win streak is the single progress dimension shown on YouTube.
+    final best = highScores.isNotEmpty
+        ? highScores.first
+        : user.value.winStreak;
+    if (best > 0) {
+      PlayablesService.to.sendBestScore(best);
+    }
   }
 
   void addWin({int coins = 20, int xp = 50}) {

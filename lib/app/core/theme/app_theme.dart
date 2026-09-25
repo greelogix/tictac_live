@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static final darkTheme = ThemeData(
@@ -12,7 +11,9 @@ class AppTheme {
       surface: Color(0xFF1E1E2C),
       error: Color(0xFFCF6679),
     ),
-    textTheme: GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme),
+    // Bundled Outfit — required for YouTube Playables CSP (no remote font fetch).
+    fontFamily: 'Outfit',
+    textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Outfit'),
     cardTheme: CardThemeData(
       color: const Color(0xFF1E1E2C),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -20,3 +21,4 @@ class AppTheme {
     ),
   );
 }
+

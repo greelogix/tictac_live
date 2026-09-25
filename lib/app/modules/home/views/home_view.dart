@@ -83,19 +83,28 @@ class _HomeViewState extends State<HomeView> with SingleTickerProviderStateMixin
                   ),
                 ),
                 child: SafeArea(
-                  child: Column(
-                    children: [
-                      _buildHeader(context, userStats, themeController),
-                      const Spacer(),
-                      _buildHero(themeController),
-                      const Spacer(),
-                      _buildThemeGallery(themeController, userStats),
-                      Spacer(),
-                      _buildHighLevelHubs(context, themeController),
-                      Spacer(),
-                      _buildMainActions(context, userStats, themeController),
-                      Spacer(),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        physics: const ClampingScrollPhysics(),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              _buildHeader(context, userStats, themeController),
+                              _buildHero(themeController),
+                              _buildThemeGallery(themeController, userStats),
+                              _buildHighLevelHubs(context, themeController),
+                              Padding(
+                                padding: EdgeInsets.only(bottom: 2.h),
+                                child: _buildMainActions(context, userStats, themeController),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),

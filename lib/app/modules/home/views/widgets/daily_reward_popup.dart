@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tictacinfini/app/core/theme/app_fonts.dart';
 import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
@@ -159,7 +159,7 @@ class _DailyRewardPopupState extends State<DailyRewardPopup>
         SizedBox(height: 0.5.h),
         Text(
           '7-Day Journey',
-          style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.white54),
+          style: AppFonts.outfit(fontSize: 14.sp, color: Colors.white54),
         ),
       ],
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:tictacinfini/app/core/playables/playables_service.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
 
@@ -46,6 +47,9 @@ class ThemeController extends GetxController {
 
   void _saveTheme() {
     _storage.write(_themeKey, themeType.value.name);
+    if (Get.isRegistered<PlayablesService>()) {
+      PlayablesService.to.scheduleCloudSave();
+    }
   }
 
   TileTheme get currentTileTheme {

@@ -32,7 +32,6 @@ dependencies:
     sdk: flutter
 
   get: ^4.6.6
-  google_fonts: ^6.1.0
   get_storage: ^2.1.1
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -93,6 +92,9 @@ flutter:
     - family: SketchFont
       fonts:
         - asset: assets/fonts/sketch_font.ttf
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Variable.ttf
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

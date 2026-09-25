@@ -55,9 +55,10 @@ class GameController extends GetxController {
 
   void startTimer() {
     _timer?.cancel();
+    if (_pausedByPlayables) return;
     timerProgress.value = 1.0;
     _timer = Timer.periodic(refreshRate, (timer) {
-      if (gameState.value != GameState.playing) {
+      if (_pausedByPlayables || gameState.value != GameState.playing) {
         timer.cancel();
         return;
       }
@@ -90,11 +91,11 @@ class GameController extends GetxController {
   }
 
   void _triggerAIMove() {
-    if (gameState.value != GameState.playing || isXTurn.value) return;
+    if (_pausedByPlayables || gameState.value != GameState.playing || isXTurn.value) return;
     
     // Simple delay for realism
     Future.delayed(const Duration(milliseconds: 800), () {
-      if (gameState.value != GameState.playing || isXTurn.value) return;
+      if (_pausedByPlayables || gameState.value != GameState.playing || isXTurn.value) return;
       
       final move = AiController.getBestMove(
         aiPositions: playerOPositions,
@@ -116,7 +117,28 @@ class GameController extends GetxController {
     } catch (_) {}
   }
 
+  bool _pausedByPlayables = false;
+
+  /// YouTube Playables SDK pause — freeze timer and turns.
+  void pauseForPlayables() {
+    _pausedByPlayables = true;
+    _timer?.cancel();
+  }
+
+  /// YouTube Playables SDK resume.
+  void resumeForPlayables() {
+    if (!_pausedByPlayables) return;
+    _pausedByPlayables = false;
+    if (gameState.value == GameState.playing) {
+      startTimer();
+      if (gameMode.value == GameMode.vsAI && !isXTurn.value) {
+        _triggerAIMove();
+      }
+    }
+  }
+
   void makeMove(int index) {
+    if (_pausedByPlayables) return;
     if (board[index] != '' || gameState.value != GameState.playing) return;
 
     FeedbackUtils.lightImpact();

@@ -333,7 +333,7 @@ class _GameViewState extends State<GameView> with TickerProviderStateMixin {
                         ),
                     ],
                   ),
-                  child: const Icon(Icons.close, color: Colors.white, size: 28),
+                  child: const Icon(Icons.home_rounded, color: Colors.white, size: 28),
                 ),
               ],
             ),

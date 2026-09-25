@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tictacinfini/app/core/theme/app_fonts.dart';
 import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/data/models/tile_theme.dart';
@@ -56,7 +56,7 @@ class StoreView extends GetView<UserStatsController> {
                     ),
                     title: Text(
                       'THEME SHOP',
-                      style: GoogleFonts.outfit(
+                      style: AppFonts.outfit(
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
                         color: Colors.white,

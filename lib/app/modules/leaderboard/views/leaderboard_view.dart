@@ -3,7 +3,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tictacinfini/app/core/theme/app_fonts.dart';
 import 'package:tictacinfini/app/core/theme/theme_controller.dart';
 import 'package:tictacinfini/app/core/utils/feedback_utils.dart';
 import 'package:tictacinfini/app/modules/game/controllers/user_stats_controller.dart';
@@ -60,7 +60,7 @@ class LeaderboardView extends GetView<UserStatsController> {
                     ),
                     title: Text(
                       'LOCAL HIGH SCORES',
-                      style: GoogleFonts.outfit(
+                      style: AppFonts.outfit(
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2,
                         color: currentTheme.accentColor,
